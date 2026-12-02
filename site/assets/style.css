@@ -139,3 +139,7 @@ p { margin: 0 0 1em; }
 
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+.logos li.dark { background: #222; }
+.logos li.dark img { filter: none; opacity: 1; }
+.logo img { width: 130px; }
+@media (max-width: 800px) { .logo img { width: 84px; } }

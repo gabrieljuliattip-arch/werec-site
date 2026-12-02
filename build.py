@@ -13,7 +13,7 @@ OUT = Path(__file__).parent / "site"
 IMG_BASE = "https://img1.wsimg.com/isteam/ip/589a1e5b-85e1-403a-ad89-d6f9074b5c59/"
 
 # ---- Contato (preencher) -------------------------------------------------
-WHATSAPP = ""          # ex.: "5511999999999" (só números, com 55 + DDD)
+WHATSAPP = "5511911805874"  # só números, com 55 + DDD
 EMAIL = ""             # ex.: "contato@werec.com.br"
 INSTAGRAM = "https://www.instagram.com/we.rec/"
 YOUTUBE = "https://www.youtube.com/channel/UCTkXJdshVRmsmco6jXX0DkQ"
@@ -88,7 +88,8 @@ def page(path, title, body, current, description=DESC):
 <meta property="og:type" content="website">
 <meta property="og:url" content="{SITE_URL}{path}">
 <meta property="og:image" content="{img('_MG_4796.jpg', 1200)}">
-<link rel="icon" href="{img(LOGO, 64)}">
+<link rel="icon" href="/img/favicon.png">
+<link rel="apple-touch-icon" href="/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://img1.wsimg.com">
@@ -98,7 +99,7 @@ def page(path, title, body, current, description=DESC):
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <header class="site-header">
-  <a class="logo" href="/" aria-label="We Rec – página inicial"><img src="{img(LOGO, 300)}" alt="We Rec" width="150" height="88"></a>
+  <a class="logo" href="/" aria-label="We Rec – página inicial"><img src="/img/logo-werec.png" alt="We Rec" width="150" height="138"></a>
   <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
   <nav aria-label="Principal"><ul id="menu" class="menu">{nav_html(current)}</ul></nav>
 </header>
@@ -167,6 +168,7 @@ CLIENTES = ["Hasbro_4c_no_R.png", "professional-association-of-diving-instructor
             "logo-sidearea.webp", "Triangulo PNG.png", "hammer-logo.png",
             "Tel&Com_NovaMarca_Opcional_Positivo_RGB_Colori.png", "LOGO ADRENALINA MERGULHO-1.png",
             "Logo meire transparente.png"]
+LOGOS_BRANCOS = {"Branco.png"}
 DEPOIMENTOS = [
     ("@sociedadedeadvogadas", "Trabalhar com a Werec é uma experiência verdadeiramente humana e excepcional! A empresa se destaca ao compreender profundamente as necessidades exclusivas de cada cliente. Com uma abordagem que valoriza o toque humano, a Werec une criatividade ilimitada, uma equipe altamente qualificada e análises de dados inteligentes para entregar resultados que ressoam com as pessoas. Além disso, cultivam relacionamentos de longo prazo, tornando-os a escolha ideal para uma publicidade genuinamente conectada com o público."),
     ("@priscilaagapito", "Equipe afinada, eficiente e assertiva. Com eles, missão dada é missão cumprida. As fotos mais bonitas que eu já tive na vida, momentos preciosos registrados, na velocidade da luz como a gente gosta. Poder compartilhar em tempo real, as fotos profissionais é um diferencial espetacular. Porém, muito mais que fotos, eles te prestam uma assessoria completa e multidisciplinar para redes sociais, vídeos institucionais e muito mais. Sou muito fã... e agora, viciada."),
@@ -216,7 +218,7 @@ def build():
 </div>''', "", "Sobre nós")
     insta = section("Instagram", f'<p class="lead">Acompanhe os bastidores e os trabalhos mais recentes.</p><div class="actions"><a class="btn" href="{INSTAGRAM}" target="_blank" rel="noopener">{ICON_IG}<span>Seguir @we.rec</span></a></div>', "alt center")
     dep = "".join(f'<figure class="quote"><blockquote>{e(t)}</blockquote><figcaption>{e(a)}</figcaption></figure>' for a, t in DEPOIMENTOS)
-    logos = "".join(f'<li><img src="{img(n, 300)}" alt="Logo de cliente" loading="lazy"></li>' for n in CLIENTES)
+    logos = "".join(f'<li{" class=dark" if n in LOGOS_BRANCOS else ""}><img src="{img(n, 300)}" alt="Logo de cliente" loading="lazy"></li>' for n in CLIENTES)
     home = (hero + sobre + insta
             + section("Fotos para profissionais", gallery(PROFISSIONAIS_HOME, "Foto para profissionais"))
             + section("Fotos de produtos e serviços", gallery(PRODUTOS_HOME, "Foto de produto"), "alt")
